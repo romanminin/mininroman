@@ -1,18 +1,27 @@
 .section {
   display: grid;
-  row-gap: fluid(80, 40);
-  padding-block: 50px;
+  row-gap: fluid(48, 32);
+  overflow-x: clip;
+  padding-block: var(--section-gap);
+  scroll-margin-top: var(--header-height);
 
   &__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    column-gap: 16px;
+    display: grid;
+    gap: 12px;
+    max-width: 40rem;
+  }
 
-    @include mobile {
-      flex-direction: column;
-      align-items: start;
-      row-gap: 20px;
-    }
+  &__title {
+    color: var(--color-text);
+  }
+
+  &__description {
+    margin: 0;
+    font-size: fluid(18, 16);
+    color: var(--color-text-muted);
+  }
+
+  &__body {
+    min-width: 0;
   }
 }

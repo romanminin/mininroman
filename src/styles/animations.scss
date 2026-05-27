@@ -1,0 +1,146 @@
+@use '@/styles/helpers' as *;
+
+@keyframes float-orb {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(14px, -18px) scale(1.06);
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes line-fade-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+[data-js-reveal] {
+  opacity: 0;
+  transition:
+    opacity var(--reveal-duration) var(--ease-out),
+    transform var(--reveal-duration) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+
+  &[data-js-reveal-type='up'],
+  &:not([data-js-reveal-type]) {
+    transform: translateY(28px);
+  }
+
+  &[data-js-reveal-type='down'] {
+    transform: translateY(-28px);
+  }
+
+  &[data-js-reveal-type='left'] {
+    transform: translateX(-32px);
+  }
+
+  &[data-js-reveal-type='right'] {
+    transform: translateX(32px);
+  }
+
+  &[data-js-reveal-type='scale'] {
+    transform: scale(0.94);
+  }
+
+  &[data-js-reveal-type='fade'] {
+    transform: none;
+  }
+
+  &.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-js-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .hero__orb,
+  .hero__code,
+  .project-card__visual-glow,
+  .project-case__hero-glow {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__orb--1 {
+    animation: float-orb 9s ease-in-out infinite;
+  }
+
+  .hero__orb--2 {
+    animation: float-orb 11s ease-in-out infinite reverse;
+  }
+
+  .hero__code {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        rgb(129 140 248 / 0%),
+        rgb(129 140 248 / 45%),
+        rgb(34 211 238 / 35%),
+        rgb(129 140 248 / 0%)
+      );
+      background-size: 200% 100%;
+      animation: shimmer 6s linear infinite;
+      content: '';
+      opacity: 0.6;
+    }
+  }
+
+  html.is-ready .hero__code-line {
+    animation: line-fade-in 0.5s var(--ease-out) backwards;
+
+    @for $i from 1 through 4 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.35 + $i * 0.1}s;
+      }
+    }
+  }
+
+  .project-card__visual-glow,
+  .project-case__hero-glow {
+    animation: glow-pulse 5s ease-in-out infinite;
+  }
+}

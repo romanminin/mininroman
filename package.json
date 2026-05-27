@@ -9,7 +9,7 @@
   },
   "type": "module",
   "scripts": {
-    "start": "minista",
+    "dev": "minista",
     "build": "minista build",
     "preview": "minista preview",
     "lint:js": "eslint src --ext .js,.jsx",
@@ -49,6 +49,8 @@
   },
   "dependencies": {
     "@a1rth/css-normalize": "1.2.1",
+    "baseline-browser-mapping": "^2.10.32",
+    "caniuse-lite": "^1.0.30001793",
     "clsx": "2.1.1",
     "imask": "7.6.1"
   },

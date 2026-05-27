@@ -1,0 +1,42 @@
+.checkbox-field {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: start;
+
+  &__control {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+    flex-shrink: 0;
+
+    &:focus-visible {
+      outline: 2px dashed var(--color-accent);
+      outline-offset: 3px;
+    }
+
+    &:user-invalid {
+      outline: 2px solid #f87171;
+      outline-offset: 2px;
+    }
+  }
+
+  &__label {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-text-muted);
+    cursor: pointer;
+
+    a {
+      color: var(--color-accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+
+      @include hover {
+        color: var(--color-accent-hover);
+      }
+    }
+  }
+}

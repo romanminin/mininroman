@@ -1,0 +1,53 @@
+.skills {
+  &__list {
+    display: grid;
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet-above {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include laptop-above {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__card {
+    display: grid;
+    gap: 12px;
+    height: 100%;
+    padding: 24px;
+    background-color: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--border-radius-l);
+    transition-property: border-color, transform;
+
+    @include hover {
+      border-color: rgb(129 140 248 / 30%);
+      transform: translateY(-2px);
+    }
+  }
+
+  &__card-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  &__card-description {
+    flex-grow: 1;
+    font-size: 0.9375rem;
+  }
+
+  &__card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

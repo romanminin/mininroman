@@ -1,3 +1,141 @@
 .hero {
-  padding-block: 50px;
+  position: relative;
+  overflow-x: clip;
+  padding-block: fluid(80, 48) fluid(60, 40);
+  background: var(--gradient-hero);
+
+  &__inner {
+    display: grid;
+    align-items: center;
+    gap: 48px;
+    min-width: 0;
+
+    @include tablet-above {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+    }
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  &__eyebrow {
+    display: inline-flex;
+    margin-bottom: 16px;
+    padding: 6px 14px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    background-color: var(--color-accent-muted);
+    border: 1px solid rgb(129 140 248 / 25%);
+    border-radius: 100px;
+  }
+
+  &__title {
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--color-text) 30%, var(--color-accent));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  &__tagline {
+    max-width: 32rem;
+    margin-bottom: 32px;
+    font-size: fluid(20, 16);
+    line-height: 1.6;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  &__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px 48px;
+    margin: 0;
+  }
+
+  &__stat {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+  }
+
+  &__stat-value {
+    font-size: fluid(32, 24);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--color-text);
+  }
+
+  &__stat-label {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+  }
+
+  &__visual {
+    position: relative;
+    min-height: 280px;
+
+    @include tablet {
+      min-height: 220px;
+    }
+  }
+
+  &__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+
+    &--1 {
+      top: 10%;
+      right: 10%;
+      width: 200px;
+      height: 200px;
+      background: rgb(129 140 248 / 40%);
+    }
+
+    &--2 {
+      bottom: 0;
+      left: 0;
+      width: 160px;
+      height: 160px;
+      background: rgb(34 211 238 / 25%);
+    }
+  }
+
+  &__code {
+    position: relative;
+    z-index: 1;
+    max-width: 100%;
+    padding: 28px;
+    overflow-x: auto;
+    font-family: var(--font-family-mono);
+    font-size: fluid(15, 12);
+    line-height: 1.7;
+    background-color: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--border-radius-l);
+    box-shadow: var(--shadow-card);
+  }
+
+  &__code-line {
+    display: block;
+    color: var(--color-text-muted);
+  }
+
+  &__code-keyword {
+    color: #c084fc;
+  }
+
+  &__code-string {
+    color: #34d399;
+  }
 }

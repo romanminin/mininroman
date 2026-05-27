@@ -1,0 +1,17 @@
+.projects {
+  &__item {
+    display: flex;
+  }
+
+  &__list {
+    display: grid;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include tablet-above {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}

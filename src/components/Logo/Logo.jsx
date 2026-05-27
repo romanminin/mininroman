@@ -1,26 +1,26 @@
 import './Logo.scss'
 import clsx from 'clsx'
+import logoMark from '@/assets/images/logo-mark.svg'
 
 export default (props) => {
-  const { className, loading = 'lazy' } = props
-
-  const title = 'Home'
+  const { className } = props
 
   return (
     <a
       className={clsx('logo', className)}
-      href="/"
-      title={title}
-      aria-label={title}
+      href="/#hero"
+      title="На главную"
+      aria-label="Roman Minin — на главную"
     >
       <img
         className="logo__image"
-        src="/images/logo.svg"
+        src={logoMark}
         alt=""
-        width={200}
-        height={68}
-        loading={loading}
+        width={40}
+        height={40}
+        loading="eager"
       />
+      <span className="logo__text">Roman Minin</span>
     </a>
   )
 }

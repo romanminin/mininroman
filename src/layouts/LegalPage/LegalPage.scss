@@ -1,0 +1,74 @@
+.legal-page {
+  padding-block: fluid(64, 40) fluid(80, 48);
+  max-width: 48rem;
+
+  &__header {
+    display: grid;
+    gap: 12px;
+    margin-bottom: fluid(48, 32);
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__updated,
+  &__operator {
+    margin: 0;
+    font-size: 0.9375rem;
+    color: var(--color-text-subtle);
+  }
+
+  &__operator a {
+    color: var(--color-accent);
+
+    @include hover {
+      color: var(--color-accent-hover);
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 32px;
+  }
+
+  &__section {
+    display: grid;
+    gap: 12px;
+  }
+
+  &__section-title {
+    margin: 0;
+    font-size: fluid(22, 18);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  &__text {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  &__list {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  &__list-item {
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+
+  &__footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: fluid(56, 40);
+    padding-top: 32px;
+    border-top: var(--border);
+  }
+}

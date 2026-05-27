@@ -1,0 +1,38 @@
+<svg width="168" height="48" viewBox="0 0 168 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Roman Minin">
+  <defs>
+    <linearGradient id="logo-gradient" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#logo-gradient)"/>
+  <circle cx="24" cy="25" r="13.5" stroke="#fff" stroke-width="2" stroke-opacity="0.95"/>
+  <ellipse cx="24" cy="25" rx="6.5" ry="13.5" stroke="#fff" stroke-width="1.75" stroke-opacity="0.9"/>
+  <path
+    stroke="#fff"
+    stroke-width="1.75"
+    stroke-linecap="round"
+    stroke-opacity="0.9"
+    d="M10.5 25h27M24 11.5v27"
+  />
+  <path
+    stroke="#fff"
+    stroke-width="1.5"
+    stroke-linecap="round"
+    stroke-opacity="0.75"
+    d="M15.2 14.8c4.8 2.8 8.8 2.8 13.6 0M15.2 35.2c4.8-2.8 8.8-2.8 13.6 0"
+  />
+  <circle cx="33.5" cy="14.5" r="3" fill="#22d3ee" fill-opacity="0.9"/>
+  <circle cx="33.5" cy="14.5" r="1.2" fill="#fff"/>
+  <text
+    x="60"
+    y="31"
+    fill="#f4f4f5"
+    font-family="Manrope, system-ui, sans-serif"
+    font-size="20"
+    font-weight="700"
+    letter-spacing="-0.02em"
+  >
+    Roman Minin
+  </text>
+</svg>

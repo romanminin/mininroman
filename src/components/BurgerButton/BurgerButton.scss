@@ -3,17 +3,18 @@
   @include square(44px);
 
   padding: 0;
-  background-color: var(--color-black);
-  border: var(--border-width-m) solid var(--color-black);
-  border-radius: var(--border-radius-xs);
+  background-color: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--border-radius-s);
 
   @include hover {
-    background-color: var(--color-accent);
-    border-color: transparent;
+    background-color: var(--color-surface-elevated);
+    border-color: rgb(129 140 248 / 35%);
   }
 
   &.is-active {
     .burger-button__line {
+      stroke: var(--color-accent);
       stroke-dasharray: 90 207;
       stroke-dashoffset: -134;
 
@@ -36,7 +37,7 @@
       stroke-dasharray var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1),
       stroke-dashoffset var(--transition-duration) cubic-bezier(0.4, 0, 0.2, 1);
     fill: none;
-    stroke: var(--color-white);
+    stroke: var(--color-text);
     stroke-width: 6;
     stroke-linecap: round;
     stroke-dasharray: 60 207;
